@@ -1,0 +1,130 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Court {
+  id: ID!
+  name: String!
+  category: CourtCategory!
+  reservations: [Reservation!]
+}
+
+"""The category of the court"""
+enum CourtCategory {
+  FOOTBALL
+  BASKETBALL
+  TENNIS
+}
+
+type Reservation {
+  id: ID!
+  user: User!
+  court: Court!
+  startTime: DateTime!
+  endTime: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: UserRole!
+  block: String
+  apartment: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+type DeleteCourtResponse {
+  message: String!
+}
+
+type Query {
+  courts: [Court!]!
+  court(input: GetCourtInput!): Court!
+  courtReservations(courtId: String!): [Reservation!]!
+  reservations: [Reservation!]!
+  reservation(input: GetReservationInput!): Reservation!
+  getAllUsers(params: GetUsersInput): [User!]!
+  getUserById(id: String!): User!
+}
+
+input GetCourtInput {
+  id: String!
+}
+
+input GetReservationInput {
+  id: ID!
+}
+
+input GetUsersInput {
+  id: String
+}
+
+type Mutation {
+  createCourt(createCourtInput: CreateCourtInput!): Court!
+  updateCourt(id: String!, input: UpdateCourtInput!): Court!
+  deleteCourt(id: String!): DeleteCourtResponse!
+  deleteAllCourts: DeleteCourtResponse!
+  createReservation(input: CreateReservationInput!): Reservation
+  updateReservationTime(input: UpdateReservationInput!): Reservation!
+  deleteReservation(input: DeleteReservationInput!): String!
+  updateUserInfo(id: String!, data: UpdateUserInfoInput!): User!
+  updateUserPassword(id: String!, data: UpdateUserPasswordInput!): User!
+  updateUserRole(updateUserRoleInput: UpdateUserRoleInput!): User!
+  deleteUser(id: String!): User!
+}
+
+input CreateCourtInput {
+  name: String!
+  category: CourtCategory!
+}
+
+input UpdateCourtInput {
+  name: String
+  category: CourtCategory
+}
+
+input CreateReservationInput {
+  courtId: ID!
+  startTime: DateTime!
+  endTime: DateTime!
+}
+
+input UpdateReservationInput {
+  id: ID!
+  startTime: DateTime
+  endTime: DateTime
+}
+
+input DeleteReservationInput {
+  id: ID!
+}
+
+input UpdateUserInfoInput {
+  name: String
+  email: String
+  block: String
+  apartment: String
+}
+
+input UpdateUserPasswordInput {
+  currentPassword: String!
+  newPassword: String!
+  confirmNewPassword: String!
+}
+
+input UpdateUserRoleInput {
+  userId: String!
+  role: UserRole!
+}
